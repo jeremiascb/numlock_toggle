@@ -7,6 +7,27 @@ com versionamento seguindo [Semantic Versioning](https://semver.org/lang/pt-BR/)
 
 ---
 
+## [1.0.5] - 2026-12-25
+
+### Adicionado
+- Script `sync_plasmalogin.sh` para ativar o Num Lock na tela de login do
+  Plasma Login Manager (`plasmalogin`), padrão do Fedora KDE Plasma 6 em
+  Wayland, configurando o `kcminputrc` do greeter, a sessão do usuário e as
+  regras udev.
+- Detecção automática do Plasma Login Manager no instalador e no widget, com
+  fallback para `sync_sddm.sh` em sistemas que ainda usam SDDM.
+- Traduções do assistente do Plasma Login Manager nos quatro idiomas e testes
+  correspondentes.
+
+### Corrigido
+- Injeção da tecla Num Lock via `/dev/uinput` agora aguarda 300 ms após criar
+  o dispositivo virtual, evitando que o KWin perca o evento por corrida com o
+  udev e deixe o Num Lock sem alternar.
+- Serviço `numlock-autolock.service` com `PYTHONUNBUFFERED=1` para que os logs
+  apareçam imediatamente no journal.
+
+---
+
 ## [Não lançado]
 
 ### Corrigido
