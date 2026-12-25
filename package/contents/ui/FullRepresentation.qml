@@ -230,12 +230,12 @@ PlasmaExtras.Representation {
 
         // Footer Action
         PlasmaComponents3.Button {
-            text: Translations.tr(fullRoot.language, "Sincronizar com SDDM (Login)")
+            text: Translations.tr(fullRoot.language, "Sincronizar Tela de Login")
             icon.name: "preferences-system-login"
             Layout.fillWidth: true
             onClicked: {
                 if (fullRoot.plasmoidItem) {
-                    fullRoot.plasmoidItem.runSddmSync()
+                    fullRoot.plasmoidItem.runLoginSync()
                 }
             }
         }

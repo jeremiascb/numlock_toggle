@@ -78,7 +78,9 @@ def inject_numlock_key() -> bool:
                 pass
 
             fcntl.ioctl(fd, UI_DEV_CREATE)
-            time.sleep(0.03)
+            # Espera o udev/KWin abrir o dispositivo virtual antes de enviar a tecla;
+            # sem isso o evento e perdido e o NumLock nao alterna.
+            time.sleep(0.3)
 
             # Key Down + Sync
             ev_down = struct.pack("qqHHi", 0, 0, EV_KEY, KEY_NUMLOCK, 1)

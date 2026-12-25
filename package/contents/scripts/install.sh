@@ -27,6 +27,7 @@ echo -e "${BOLD}${BLUE}====================================================${NC}
 echo -e "${BLUE}$(numlock_message permissions_setup)${NC}"
 chmod +x "$SCRIPT_DIR/numlock_helper.py"
 chmod +x "$SCRIPT_DIR/sync_sddm.sh"
+chmod +x "$SCRIPT_DIR/sync_plasmalogin.sh"
 chmod +x "$SCRIPT_DIR/uninstall.sh" 2>/dev/null || true
 echo -e "${GREEN}$(numlock_message permissions_done)${NC}\n"
 
@@ -53,16 +54,29 @@ systemctl --user daemon-reload
 systemctl --user enable --now numlock-autolock.service
 echo -e "${GREEN}$(numlock_message service_running)${NC}\n"
 
-# 4. Oferecer configuração do SDDM
-echo -e "${BLUE}$(numlock_message login_setup)${NC}"
-echo -e "${YELLOW}$(numlock_message login_question)${NC}"
-read -p "$(numlock_message login_prompt)" choice
+# 4. Oferecer configuração do gerenciador de login (Plasma Login Manager ou SDDM)
+LOGIN_SCRIPT="sync_sddm.sh"
+LOGIN_SETUP_MSG="login_setup"
+LOGIN_QUESTION_MSG="login_question"
+LOGIN_PROMPT_MSG="login_prompt"
+LOGIN_LATER_MSG="login_later"
+if command -v plasmalogin >/dev/null 2>&1; then
+    LOGIN_SCRIPT="sync_plasmalogin.sh"
+    LOGIN_SETUP_MSG="login_setup_plm"
+    LOGIN_QUESTION_MSG="login_question_plm"
+    LOGIN_PROMPT_MSG="login_prompt_plm"
+    LOGIN_LATER_MSG="login_later_plm"
+fi
+
+echo -e "${BLUE}$(numlock_message "$LOGIN_SETUP_MSG")${NC}"
+echo -e "${YELLOW}$(numlock_message "$LOGIN_QUESTION_MSG")${NC}"
+read -p "$(numlock_message "$LOGIN_PROMPT_MSG")" choice
 choice=${choice:-S}
 
 if [[ "$choice" =~ ^[SsYy]$ ]]; then
-    sudo bash "$SCRIPT_DIR/sync_sddm.sh" --language "$NUMLOCK_LANGUAGE"
+    sudo bash "$SCRIPT_DIR/$LOGIN_SCRIPT" --language "$NUMLOCK_LANGUAGE"
 else
-    echo -e "${YELLOW}$(numlock_message login_later)${NC}"
+    echo -e "${YELLOW}$(numlock_message "$LOGIN_LATER_MSG")${NC}"
 fi
 
 echo -e "\n${BOLD}${GREEN}====================================================${NC}"

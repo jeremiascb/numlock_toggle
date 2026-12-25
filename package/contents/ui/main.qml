@@ -26,6 +26,7 @@ PlasmoidItem {
     // Portable path resolution for KDE Store installation & local development
     readonly property string helperPath: Qt.resolvedUrl("../scripts/numlock_helper.py").toString().replace(/^file:\/\//, "")
     readonly property string sddmScriptPath: Qt.resolvedUrl("../scripts/sync_sddm.sh").toString().replace(/^file:\/\//, "")
+    readonly property string plmScriptPath: Qt.resolvedUrl("../scripts/sync_plasmalogin.sh").toString().replace(/^file:\/\//, "")
 
     // KeyState listener for root Plasmoid
     KeyboardIndicator.KeyState {
@@ -78,9 +79,9 @@ PlasmoidItem {
         executableSource.runCommand("python3 " + root.helperPath + " --disable")
     }
 
-    // Trigger SDDM Sync in terminal / GUI
-    function runSddmSync() {
-        executableSource.runCommand(Translations.sddmCommand(root.sddmScriptPath, root.language))
+    // Trigger login screen sync (SDDM or Plasma Login Manager) in terminal / GUI
+    function runLoginSync() {
+        executableSource.runCommand(Translations.loginCommand(root.sddmScriptPath, root.plmScriptPath, root.language))
     }
 
     // Startup check

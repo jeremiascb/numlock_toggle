@@ -6,6 +6,7 @@ PartOf=graphical-session.target
 
 [Service]
 Type=simple
+Environment=PYTHONUNBUFFERED=1
 ExecStart=/usr/bin/python3 %h/Apps/numlock_toggle/scripts/numlock_helper.py --daemon
 Restart=on-failure
 RestartSec=3

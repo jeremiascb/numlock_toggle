@@ -36,4 +36,28 @@ for (const language of translations.languageCodes) {
         assert.equal(recorded[4], '\n' + translations.tr(language, 'Pressione Enter para fechar...') + '\n');
     }
 }
-console.log('Translations and SDDM command: OK');
+
+const sddmScript = "/tmp/A person's sddm.sh";
+const plmScript = "/tmp/A person's plasmalogin.sh";
+for (const language of translations.languageCodes) {
+    for (const [hasPlm, expectedScript] of [[true, plmScript], [false, sddmScript]]) {
+        const outer = spawnSync('bash', ['-c',
+            'konsole() { printf "%s\\0" "$@"; }; '
+            + translations.loginCommand(sddmScript, plmScript, language)
+        ], { encoding: 'utf8' });
+        assert.equal(outer.status, 0, outer.stderr);
+        const args = outer.stdout.split('\0');
+        assert.deepEqual(args.slice(0, 3), ['-e', 'bash', '-c']);
+        const innerCommand = (hasPlm ? 'plasmalogin() { :; }; ' : '')
+            + 'pkexec() { printf "%s\\0" "$@"; }; ' + args[3];
+        const inner = spawnSync('/bin/bash', ['-c', innerCommand], {
+            input: '\n', encoding: 'utf8',
+            env: hasPlm ? process.env : { ...process.env, PATH: '/nonexistent' },
+        });
+        assert.equal(inner.status, 0, inner.stderr);
+        const recorded = inner.stdout.split('\0');
+        assert.deepEqual(recorded.slice(0, 4), ['bash', expectedScript, '--language', language]);
+        assert.equal(recorded[4], '\n' + translations.tr(language, 'Pressione Enter para fechar...') + '\n');
+    }
+}
+console.log('Translations and login screen command: OK');

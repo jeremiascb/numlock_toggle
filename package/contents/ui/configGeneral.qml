@@ -74,22 +74,23 @@ KCM.SimpleKCM {
 
         Item {
             Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: Translations.tr(configPage.cfg_language, "Tela de Login Inicial (SDDM)")
+            Kirigami.FormData.label: Translations.tr(configPage.cfg_language, "Tela de Login (SDDM / Plasma Login Manager)")
         }
 
         PlasmaComponents3.Label {
-            text: Translations.tr(configPage.cfg_language, "Para que o teclado numérico funcione antes mesmo de fazer login na máquina, execute o script de sincronização do SDDM.")
+            text: Translations.tr(configPage.cfg_language, "Para que o teclado numérico funcione antes mesmo de fazer login na máquina, execute o script de sincronização da tela de login.")
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
             color: Kirigami.Theme.disabledTextColor
         }
 
         PlasmaComponents3.Button {
-            text: Translations.tr(configPage.cfg_language, "Configurar SDDM Agora (requer sudo)")
+            text: Translations.tr(configPage.cfg_language, "Configurar Tela de Login Agora (requer sudo)")
             icon.name: "preferences-system-login"
             onClicked: {
-                const scriptPath = Qt.resolvedUrl("../scripts/sync_sddm.sh").toString().replace(/^file:\/\//, "")
-                executableSource.connectSource(Translations.sddmCommand(scriptPath, configPage.cfg_language))
+                const sddmScriptPath = Qt.resolvedUrl("../scripts/sync_sddm.sh").toString().replace(/^file:\/\//, "")
+                const plmScriptPath = Qt.resolvedUrl("../scripts/sync_plasmalogin.sh").toString().replace(/^file:\/\//, "")
+                executableSource.connectSource(Translations.loginCommand(sddmScriptPath, plmScriptPath, configPage.cfg_language))
             }
         }
     }
